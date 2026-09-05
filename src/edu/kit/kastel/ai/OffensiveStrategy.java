@@ -67,8 +67,8 @@ public class OffensiveStrategy implements AiBehavior {
         if (isAiThirdActionAfPowerNap && hasAttackCardAvailable(ai) && ai.getPosition().isAdvanced()) {
             try {
                 ai.getPosition().applyMovement("f", player.getPosition());
-            } catch (InvalidCommandArgumentException _) {
-                //Ai cannot play invalid move
+            } catch (InvalidCommandArgumentException e) {
+                System.err.println(e.getMessage());
             }
             return;
         }
